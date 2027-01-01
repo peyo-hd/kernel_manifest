@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote name="aosp" fetch=".." review="https://android-review.googlesource.com/" />
+  <remote name="aosp" fetch="https://android.googlesource.com" review="https://android-review.googlesource.com/" />
   <default revision="main-kernel-2025" remote="aosp" sync-j="4" />
 
   <superproject name="kernel/superproject" remote="aosp" revision="common-android16-6.12-2026-12" />
@@ -10,7 +10,8 @@
     <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel" />
     <linkfile src="kleaf/bzlmod/bazel.WORKSPACE.bzlmod" dest="WORKSPACE.bzlmod" />
   </project>
-  <project path="common" name="kernel/common" revision="android16-6.12-2026-12" upstream="android16-6.12-2026-12" dest-branch="android16-6.12-2026-12" />
+  <remote  name="arpi" fetch="."/>
+  <project path="common" name="kernel_arpi" revision="arpi16-6.12" remote="arpi" />
   <!-- Uncomment for local testing only -->
   <!-- project path="kernel/tests" name="kernel/tests" revision="main-kernel" clone-depth="1" / -->
   <project path="common-modules/wonder" name="kernel/common-modules/wonder" revision="81f65fa4effa4e6b2297d437c48898c5316fa66f" upstream="android16-6.12" dest-branch="android16-6.12" />
